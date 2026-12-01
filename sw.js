@@ -1,6 +1,6 @@
-// Service worker des cartes de visite JSHS (généré par generer.py, version 0237eb7c9f).
-const CACHE = "cartes-jshs-0237eb7c9f";
-const FICHIERS = ["loic-bernard.html", "loic-bernard.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "icone-masquable-512.png"];
+// Service worker des cartes de visite JSHS (généré par generer.py, version 2e3f424179).
+const CACHE = "cartes-jshs-2e3f424179";
+const FICHIERS = ["loic-bernard.html", "loic-bernard.webmanifest", "guillaume-gas.html", "guillaume-gas.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "icone-masquable-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
 });
