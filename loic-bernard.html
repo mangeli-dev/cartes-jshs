@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#092231">
 <meta name="robots" content="noindex">
+<!-- Application installable : icône sur l'écran d'accueil, plein écran, hors ligne. -->
+<link rel="manifest" href="loic-bernard.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carte JSHS">
 <title>Loïc Bernard · Jet Systems Hélicoptères Services</title>
 <style>
 /* ------------------------------------------------------------------
@@ -283,6 +291,11 @@ body.image .scene { width: min(90vw, calc((100dvh - 60px) * 0.625)); }
     if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") {
       addEventListener("deviceorientation", orientation);
     }
+  }
+
+  // Hors ligne : la page, son manifeste et ses icônes restent sur le téléphone.
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 
   // Le QR Code en grand, à plat, pour un scan sans reflet ni inclinaison.
